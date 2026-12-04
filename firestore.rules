@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Test connectivity check document
+    match /test/{testId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Athletes collection for live kit delivery sync across all stations
+    match /athletes/{athleteId} {
+      allow read, write: if true;
+    }
+
+    // Live team chat messages - WhatsApp style single table stream
+    match /chat_messages/{messageId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+    match /team_chat/{messageId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+    // Event metadata, competition name and working document details (global sync for all devices)
+    match /competition_meta/{metaId} {
+      allow read, write: if true;
+    }
+  }
+}

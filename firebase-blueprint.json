@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "Athlete": {
+      "title": "Athlete",
+      "description": "Registro de atleta competidor y control de entrega de kit",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "number",
+          "description": "ID numérico único del registro"
+        },
+        "num": {
+          "type": "number",
+          "description": "Número de dorsal del atleta"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Nombre de pila del atleta"
+        },
+        "paterno": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Apellido paterno"
+        },
+        "materno": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Apellido materno"
+        },
+        "dist": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Distancia o modalidad del evento"
+        },
+        "cat": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Categoría por edad y rama"
+        },
+        "age": {
+          "type": "number",
+          "description": "Edad del competidor"
+        },
+        "sex": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "Sexo M o F"
+        },
+        "team": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Equipo o club"
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Ciudad de procedencia"
+        },
+        "emergency": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Nombre y teléfono de contacto de emergencia"
+        },
+        "delivered": {
+          "type": "boolean",
+          "description": "Indica si el kit de competencia ya fue entregado"
+        },
+        "deliveredAt": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Hora de entrega del kit"
+        }
+      },
+      "required": ["id", "num", "name", "paterno", "dist", "cat", "delivered"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Mensaje en vivo entre capturadores y personal de registro",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Contenido del mensaje de chat"
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Nombre de la mesa o capturador"
+        },
+        "senderRole": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Rol de la estación de captura"
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Identificador único de sesión o usuario"
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Etiqueta opcional de categoría rápida"
+        },
+        "bibNum": {
+          "type": "number",
+          "description": "Número de dorsal referenciado"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Marca de tiempo del mensaje"
+        }
+      },
+      "required": ["text", "senderName", "senderRole", "createdAt"]
+    },
+    "CompetitionMeta": {
+      "title": "CompetitionMeta",
+      "description": "Configuración y datos de la carrera, documento oficial y base de datos activa",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Nombre oficial de la carrera o competencia"
+        },
+        "shortName": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Código o nombre corto"
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Subtítulo o descripción del evento"
+        },
+        "documentName": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Nombre del documento oficial o archivo base de datos"
+        },
+        "eventDate": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Fecha del evento o jornada de entrega"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Sede o locación del evento"
+        },
+        "organizer": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Organizador o empresa de cronometraje"
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Última fecha de actualización"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Usuario que actualizó"
+        }
+      },
+      "required": ["name", "documentName"]
+    }
+  },
+  "firestore": {
+    "/athletes/{athleteId}": {
+      "schema": {
+        "$ref": "#/entities/Athlete"
+      },
+      "description": "Colección de atletas inscritos y estado de entrega de kits en tiempo real"
+    },
+    "/chat_messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Mensajes en vivo tipo WhatsApp compartidos entre todas las mesas de capturadores"
+    },
+    "/team_chat/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Colección de mensajes en vivo entre capturadores de registro y mesas de entrega"
+    },
+    "/competition_meta/{metaId}": {
+      "schema": {
+        "$ref": "#/entities/CompetitionMeta"
+      },
+      "description": "Configuración y metadatos del evento y documento de trabajo activo"
+    }
+  }
+}

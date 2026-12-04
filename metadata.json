@@ -1,0 +1,6 @@
+{
+  "name": "Sistema de Entrega de Kits - Carrera del Árbol & Trail Running 2026",
+  "description": "Sistema de registro, entrega de kits, historial en vivo, chat de capturadores y reporte oficial para la 3ra Carrera del Árbol & Trail Running 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
